@@ -1,11 +1,15 @@
 - What is this
 - Why do we need this
-- Quick start of demonstration
+- Code
+  - LKL (Linux Kernel Library): https://github.com/ngi-mptcp/lkl-next/releases/tag/milestone-3
+  - curl + LKL: https://github.com/ngi-mptcp/curl/releases/tag/milestone-4
+- Demonstration
   - (Windows) Install LKL-embeded curl
   - (Windows) configure windows tap
   - (Linux) Install/setup systemtap
-    - On Ubuntu 20.04, I cannot use the package version of `systemtap`, so had to install systemtap 4.5 (systemtap-4.5.tar.gz) from source
+    - On Ubuntu 20.04, I cannot use the package version of `systemtap` due to mismatch of kernel version, so had to install systemtap (systemtap-4.5.tar.gz) from source.
     - run script (https://github.com/multipath-tcp/mptcp_net-next/issues/18#issuecomment-650529642)
+      - `sudo stap -B CONFIG_MODVERSIONS=y -vg mptcp.stap`
     - disable TCP_CORK of nginx (`tcp_nopush off;`)
 ```
 #! /usr/bin/env stap
